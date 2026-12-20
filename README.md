@@ -1,13 +1,13 @@
 # Workouts
 
-A personal gym tracker for a 4-day split. One HTML file, no backend, no build step. Hosted on GitHub Pages.
+A personal tracker for 2 strength days and 2 runs a week. One HTML file, no backend, no build step. Hosted on GitHub Pages.
 
 **Live:** https://nikolaikushner.github.io/workouts/
 
 ## Features
 
-- **4-day split** — upper push, lower body, upper pull, legs + conditioning. Each exercise shows the working weight and the sets × reps scheme.
-- **Warm-up run** — every day starts with a 1 km run on the treadmill. It has its own check box above the exercise list.
+- **Weekly plan** — Mon upper body, Wed easy run, Fri lower body + core, Sat or Sun long run. Each exercise shows the working weight and the sets × reps scheme. Runs show distance and time.
+- **Warm-up run** — every strength day starts with a 1 km run on the treadmill. It has its own check box above the exercise list.
 - **Set checklist** — tap a set number to mark it done. An exercise turns green when all its sets are done.
 - **Progress calendar** — the Stats tab shows a month calendar. A day turns green when at least one set is checked, with a D1–D4 label for the workout. Also shows workouts this week, this month and all time, plus a list of recent sessions.
 - **English and Russian** — EN/RU switch in the header. English is the default.
@@ -22,7 +22,7 @@ Everything lives in the browser's `localStorage`. Nothing is sent anywhere.
 | --- | --- |
 | `lang` | `"en"` or `"ru"` |
 | `day` | Last opened tab |
-| `checks-day1` … `checks-day4` | Set checks for the current date: `{ date, sets }` |
+| `checks-day1`, `checks-run1`, `checks-day2`, `checks-run2` | Set checks for the current date: `{ date, sets }` |
 | `log` | Workout log: `{ "2026-10-21": { "day1": 5 } }` — sets checked per workout per date |
 
 Set checks reset on a new date. The log keeps the history for the calendar.
@@ -37,7 +37,7 @@ All workouts are in the `DAYS` array in `index.html`. Each exercise is:
 [["English name", "Русское название"], weight_kg, ["scheme EN", "scheme RU"], set_count, ["note EN", "note RU"]]
 ```
 
-Use `null` for the weight when an exercise has no load (plank, cardio). The note is optional. When a scheme is the same in both languages, one value is enough: `["4×10"]`.
+Use `null` for the weight when an exercise has no load (plank, stretch). For runs, use `[3,"km"]` or `[5,"min"]` in place of the weight. The note is optional. When a scheme is the same in both languages, one value is enough: `["4×10"]`.
 
 UI text is in the `T` object, one block per language.
 

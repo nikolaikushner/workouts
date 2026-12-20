@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Nik's Workouts</title>
-<meta name="description" content="Personal 4-day gym split tracker: working weights, set checklist and a progress calendar. EN/RU.">
-<meta name="keywords" content="workout tracker, gym, fitness, strength training, 4-day split, progress calendar">
+<meta name="description" content="Personal strength and running tracker: working weights, set checklist and a progress calendar. EN/RU.">
+<meta name="keywords" content="workout tracker, gym, fitness, strength training, running, progress calendar">
 <meta name="author" content="Nik">
 <meta name="theme-color" content="#f3f4f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141719" media="(prefers-color-scheme: dark)">
@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nik's Workouts">
-<meta property="og:description" content="4-day gym split with a set checklist and a progress calendar.">
+<meta property="og:description" content="2 strength days and 2 runs a week, with a set checklist and a progress calendar.">
 <meta property="og:url" content="https://nikolaikushner.github.io/workouts/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2124'/%3E%3Crect x='10' y='22' width='8' height='20' rx='2' fill='%23d9541e'/%3E%3Crect x='46' y='22' width='8' height='20' rx='2' fill='%23d9541e'/%3E%3Crect x='18' y='29' width='28' height='6' rx='2' fill='%23eceeec'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -132,8 +132,8 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;text-transform:uppe
 
 <script>
 const T={
- en:{title:"Workouts",sub:"4-day split · goal 68–72 kg · Batumi",day:"Day",
-  progress:(d,t)=>`${d} of ${t} sets`,reset:"Clear today's checks",km:"km",warm:"Warm-up",main:"Workout",
+ en:{title:"Workouts",sub:"2 strength + 2 runs a week · goal 68–72 kg · Batumi",day:"Day",
+  progress:(d,t)=>`${d} of ${t} sets`,reset:"Clear today's checks",km:"km",min:"min",warm:"Warm-up",main:"Workout",runLabel:"Run",
   progTab:"Stats",progSmall:"calendar",progTitle:"Progress",thisWeek:"this week",thisMonth:"this month",allTime:"all time",
   months:["January","February","March","April","May","June","July","August","September","October","November","December"],
   wd:["Mo","Tu","We","Th","Fr","Sa","Su"],dShort:"D",
@@ -141,12 +141,13 @@ const T={
   history:"Recent workouts",bw:"Body weight",bwStart:"start",bwNow:"now",bwChange:"change",bwGoal:n=>`${n} kg to the goal of 72 kg`,bwGoalDone:"Goal range reached",bwLog:"Weigh-ins",bmi:"BMI",none:"No workouts yet. Check a set on any day and it shows up here.",
   setsN:n=>`${n} ${n===1?"set":"sets"}`,locale:"en-GB",set:"set",kg:"kg",was:"kg",rules:"Rules",docTitle:"Nik's Workouts",
   notes:[["Progression","Each week add 1–2 reps or 2.5 kg. When you reach the top of the range in all sets, add weight and start again from the bottom."],
-   ["Time","45–60 minutes. No need for more — keep it dense."],
-   ["Cardio","Separate from the gym: walk 40–60 minutes on rest days, along the seafront. Intervals on the Assault Runner come back when the heel heals."],
+   ["Strength","2 sessions a week keep your muscle while you lose weight. 45–60 minutes each."],
+   ["Week","Mon: upper body. Wed: easy run. Fri: lower body. Sat or Sun: long run. Keep at least 1 full rest day."],
+   ["Running","Add distance slowly: 0.5 km every 1–2 weeks. Pain in the heel is a signal to stop and walk. No intervals yet. On other days, walk 40–60 minutes."],
    ["How you feel","Drink more water. Heart rate can be higher than usual at the same weight. If you feel slow in the morning, train closer to 17–19."],
    ["Creatine","5 g every day, after training with food. On rest days, with any meal."]]},
- ru:{title:"Тренировки",sub:"Сплит на 4 дня · цель 68–72 кг · Батуми",day:"День",
-  progress:(d,t)=>`${d} из ${t} подходов`,reset:"Сбросить отметки за сегодня",km:"км",warm:"Разминка",main:"Тренировка",
+ ru:{title:"Тренировки",sub:"2 силовые + 2 пробежки в неделю · цель 68–72 кг · Батуми",day:"День",
+  progress:(d,t)=>`${d} из ${t} подходов`,reset:"Сбросить отметки за сегодня",km:"км",min:"мин",warm:"Разминка",main:"Тренировка",runLabel:"Пробежка",
   progTab:"Итоги",progSmall:"календарь",progTitle:"Прогресс",thisWeek:"на этой неделе",thisMonth:"в этом месяце",allTime:"всего",
   months:["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],
   wd:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],dShort:"Д",
@@ -154,8 +155,9 @@ const T={
   history:"Последние тренировки",bw:"Вес тела",bwStart:"старт",bwNow:"сейчас",bwChange:"изменение",bwGoal:n=>`до цели 72 кг осталось ${n} кг`,bwGoalDone:"Цель достигнута",bwLog:"Взвешивания",bmi:"ИМТ",none:"Пока нет тренировок. Отметь подход в любом дне — он появится здесь.",
   setsN:n=>`${n} подх.`,locale:"ru-RU",set:"подход",kg:"кг",rules:"Правила",docTitle:"Тренировки Ника",
   notes:[["Прогрессия","Каждую неделю +1–2 повтора или +2,5 кг. Дошёл до верха диапазона во всех подходах — поднимай вес и начинай с нижней границы."],
-   ["Время","45–60 минут. Больше не нужно, лучше плотнее."],
-   ["Кардио","Отдельно от зала: ходьба 40–60 минут в дни отдыха, по набережной. Интервалы на Assault Runner — когда пятка заживёт."],
+   ["Силовые","2 тренировки в неделю сохраняют мышцы, пока ты худеешь. По 45–60 минут."],
+   ["Неделя","Пн: верх тела. Ср: лёгкий бег. Пт: низ тела. Сб или вс: длинная пробежка. Оставь минимум 1 полный день отдыха."],
+   ["Бег","Добавляй дистанцию медленно: 0,5 км каждые 1–2 недели. Боль в пятке — сигнал остановиться и идти шагом. Интервалы пока не делай. В остальные дни — ходьба 40–60 минут."],
    ["Самочувствие","Пей больше воды. Пульс может быть выше обычного при том же весе. Если утром вялость — тренируйся ближе к 17–19."],
    ["Креатин","5 г каждый день, после тренировки с едой. В дни отдыха — с любым приёмом пищи."]]}
 };
@@ -168,38 +170,41 @@ const BODY={height:166,goal:[68,72],log:[
  ["2026-11-09",74.2],
  ["2026-12-14",73.9]
 ]};
+// Week: Mon upper, Wed run, Fri lower, Sat or Sun long run.
+// Load is a number (kg) or [value,"km"|"min"]. Days with run:true have no 1 km warm-up block.
 const DAYS=[
- {id:"day1",short:["Push","Жим"],title:["Upper body — push","Верх тела — жим"],rest:["Rest 90 s, up to 2 min on bench press.","Отдых 90 сек, на жиме лёжа до 2 мин."],ex:[
+ {id:"day1",short:["Upper","Верх"],title:["Upper body","Верх тела"],rest:["Rest 90 s, up to 2 min on bench press.","Отдых 90 сек, на жиме лёжа до 2 мин."],ex:[
   [["Barbell bench press","Жим штанги лёжа"],50,["4×8–10"],4,["total with 20 kg bar: 2×15 kg plates","всего с грифом 20 кг: 2 блина по 15 кг"]],
   [["Lat pulldown to chest","Тяга верхнего блока к груди"],45,["4×10"],4],
   [["Shoulder press machine","Жим на плечи в тренажёре"],20,["3×10–12"],3,["Technogym, weight on the stack","Technogym, вес на стеке"]],
   [["Seated cable row","Тяга нижнего блока (гребля)"],45,["3×12"],3],
+  [["Incline dumbbell press","Жим гантелей на наклонной"],15,["3×10"],3,["bench at about 30°","скамья около 30°"]],
   [["Dumbbell lateral raises","Махи гантелями в стороны"],6,["3×12–15"],3,["6 kg dumbbells","гантели по 6 кг"]],
   [["Cable triceps pushdown","Трицепс на блоке"],68,["3×12"],3],
   [["Cable biceps curl","Бицепс на блоке"],50,["3×12"],3]]},
- {id:"day2",short:["Legs","Ноги"],title:["Lower body","Низ тела"],rest:["Rest 90 s, up to 2 min on squats.","Отдых 90 сек, на приседе до 2 мин."],ex:[
+ {id:"run1",run:true,short:["Run","Бег"],title:["Easy run","Лёгкий бег"],rest:["Pace: you can talk in full sentences. If the heel hurts, walk.","Темп: ты можешь говорить целыми фразами. Если болит пятка — иди шагом."],ex:[
+  [["Brisk walk","Быстрая ходьба"],[5,"min"],["warm-up","разминка"],1],
+  [["Easy run","Лёгкий бег"],[3,"km"],["no stops if you can","без остановок, если можешь"],1,["add 0.5 km every 1–2 weeks, up to 5 km","добавляй 0,5 км каждые 1–2 недели, до 5 км"]],
+  [["Walk","Ходьба"],[5,"min"],["cool-down","заминка"],1],
+  [["Stretch: calves and hamstrings","Растяжка: икры и задняя поверхность бедра"],null,["2×30 s each side","2×30 сек на сторону"],2]]},
+ {id:"day2",short:["Lower","Низ"],title:["Lower body + core","Низ тела + пресс"],rest:["Rest 90 s, up to 2 min on squats.","Отдых 90 сек, на приседе до 2 мин."],ex:[
   [["Squat (barbell or Smith)","Присед (штанга или Смит)"],40,["4×8–10"],4],
   [["Smith Romanian deadlift","Румынская тяга в Смите"],45,["4×10"],4],
   [["Leg press","Жим ногами"],45,["3×12"],3],
   [["Lying leg curl","Сгибание ног лёжа"],25,["3×12"],3],
-  [["Leg extension","Разгибание ног"],30,["3×12"],3],
-  [["Standing calf raises","Икры стоя"],40,["3×15–20"],3]]},
- {id:"day3",short:["Pull","Тяга"],title:["Upper body — pull","Верх тела — тяга"],rest:["Rest 90 s.","Отдых 90 сек."],ex:[
-  [["Assisted pull-up / reverse-grip pulldown","Гравитрон / тяга блока обратным хватом"],45,["4×8–10"],4],
-  [["Incline dumbbell press","Жим гантелей на наклонной"],15,["4×10"],4,["or Smith incline press","или жим в Смите на наклонной скамье"]],
-  [["Chest-supported machine row","Тяга в рычажном тренажёре с упором в грудь"],12.5,["3×10"],3,["neutral (vertical) grip, kg per side","вертикальный хват, кг на каждую сторону"]],
-  [["Pec deck / machine fly","Бабочка / разведения в тренажёре"],20,["3×12"],3],
-  [["Cable or machine biceps curl","Бицепс на блоке или в тренажёре"],12.5,["3×12"],3],
-  [["Incline bench sit-ups","Подъём корпуса на наклонной скамье"],null,["3×12–15"],3,["or plank / leg raises","или планка / подъём ног"]]]},
- {id:"day4",short:["Legs+","Ноги+"],title:["Legs + conditioning","Ноги + кондиция"],rest:["Rest 60–90 s.","Отдых 60–90 сек."],ex:[
-  [["Leg press","Жим ногами"],40,["4×12"],4],
   [["Back extension","Гиперэкстензия"],7.5,["3×12–15"],3,["with a plate","с блином"]],
-  [["Glute bridge","Ягодичный мост"],12.5,["3×12"],3],
-  [["Hip adduction machine","Сведение бедра в тренажёре"],35,["3×15"],3],
-  [["Hip abduction machine","Разведение бедра в тренажёре"],35,["3×15"],3],
-  [["Abs: crunches + leg raises","Пресс: скручивания + подъём ног"],null,["3×15"],3],
-  [["Elliptical or bike","Эллипс или велотренажёр"],null,["20 min steady","20 мин ровно"],1,["at the end of the session","в конце тренировки"]]]}
+  [["Standing calf raises","Икры стоя"],40,["3×15–20"],3],
+  [["Incline bench sit-ups","Подъём корпуса на наклонной скамье"],null,["3×12–15"],3,["or plank / leg raises","или планка / подъём ног"]]]},
+ {id:"run2",run:true,short:["Long","Длинная"],title:["Long run","Длинная пробежка"],rest:["Outdoors on the seafront or on the treadmill. Slow pace. If the heel hurts, walk.","На набережной или на дорожке. Медленный темп. Если болит пятка — иди шагом."],ex:[
+  [["Brisk walk","Быстрая ходьба"],[5,"min"],["warm-up","разминка"],1],
+  [["Run / walk","Бег / ходьба"],[4,"km"],["run 4 min, walk 1 min","бег 4 мин, ходьба 1 мин"],1,["add 0.5 km every 1–2 weeks, up to 7 km","добавляй 0,5 км каждые 1–2 недели, до 7 км"]],
+  [["Walk","Ходьба"],[5,"min"],["cool-down","заминка"],1],
+  [["Stretch: calves and hamstrings","Растяжка: икры и задняя поверхность бедра"],null,["2×30 s each side","2×30 сек на сторону"],2]]}
 ];
+// Workouts of the old 4-day split, kept so that old calendar entries still have a name
+const LEGACY={day3:["Pull (old plan)","Тяга (старый план)"],day4:["Legs+ (old plan)","Ноги+ (старый план)"]};
+const dayNo=id=>{const i=DAYS.findIndex(x=>x.id===id);return i<0?"":String(i+1)};
+const dayName=id=>{const d=DAYS.find(x=>x.id===id);return d?pick(d.short):pick(LEGACY[id])||id};
 const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let lang=store.get("lang","en"); if(!T[lang]) lang="en";
@@ -256,19 +261,20 @@ function render(){
   const t=T[lang],d=DAYS.find(x=>x.id===current),i=DAYS.indexOf(d);
   const checks=getChecks(d.id);
   let done=0,total=0;
-  const wc=checks.w||[],wDone=!!wc[0];total+=1;if(wDone)done+=1;
+  const wc=checks.w||[],wDone=!!wc[0];if(!d.run){total+=1;if(wDone)done+=1}
   const warm=`<div class="ex${wDone?" complete":""}"><div class="name">${pick(WARMUP.name)}<span class="alt">${pick(WARMUP.alt)}</span></div><div class="load"><span class="kg">${fmt(WARMUP.dist)}<span class="unit">${t.km}</span></span></div><div class="sets"><button class="set" data-ex="w" data-set="0" aria-pressed="${wDone}" aria-label="${pick(WARMUP.name)}">✓</button></div></div>`;
   const rows=d.ex.map((e,k)=>{const [nm,w,sc,n,al]=e;const name=pick(nm),scheme=pick(sc),alt=pick(al);const c=checks[k]||[];
     total+=n;const cnt=c.filter(Boolean).length;done+=cnt;
     let load="";
-    if(w!==null)load=`<span class="kg">${fmt(w)}<span class="unit">${t.kg}</span></span>`;
+    if(Array.isArray(w))load=`<span class="kg">${fmt(w[0])}<span class="unit">${t[w[1]]}</span></span>`;
+    else if(w!==null)load=`<span class="kg">${fmt(w)}<span class="unit">${t.kg}</span></span>`;
     const sets=Array.from({length:n},(_,s)=>`<button class="set" data-ex="${k}" data-set="${s}" aria-pressed="${!!c[s]}" aria-label="${name}, ${t.set} ${s+1}">${s+1}</button>`).join("");
     return `<div class="ex${cnt===n?" complete":""}"><div class="name">${name}${alt?`<span class="alt">${alt}</span>`:""}<span class="scheme">${scheme}</span></div><div class="load">${load}</div><div class="sets">${sets}</div></div>`}).join("");
   document.getElementById("day").innerHTML=`<div class="day">
     <div class="dayhead"><h2>${t.day} ${i+1}. ${pick(d.title)}</h2><span class="progress">${t.progress(done,total)}</span></div>
-    <p class="label">${t.warm}</p>
-    <div class="list">${warm}</div>
-    <p class="label">${t.main}</p>
+    ${d.run?"":`<p class="label">${t.warm}</p>
+    <div class="list">${warm}</div>`}
+    <p class="label">${d.run?t.runLabel:t.main}</p>
     <p class="rest">${pick(d.rest)}</p>
     <div class="list">${rows}</div>
     <button class="reset" id="reset">${t.reset}</button></div>`;
@@ -289,11 +295,11 @@ function renderProgress(){
   let cells=t.wd.map(w=>`<div class="wd">${w}</div>`).join("");
   for(let i=0;i<lead;i++)cells+=`<div class="cell empty"></div>`;
   for(let dn=1;dn<=days;dn++){const key=iso(new Date(y,m,dn)),e=log[key];
-    const tag=e?Object.keys(e).map(id=>t.dShort+(DAYS.findIndex(x=>x.id===id)+1)).join(" "):"";
+    const tag=e?Object.keys(e).map(id=>dayNo(id)?t.dShort+dayNo(id):"•").join(" "):"";
     cells+=`<div class="cell${e?" done":""}${key===todayIso?" today":""}">${dn}${tag?`<small>${tag}</small>`:""}</div>`}
   const fmtDate=k=>{const [yy,mm,dd]=k.split("-").map(Number);return new Date(yy,mm-1,dd).toLocaleDateString(t.locale,{weekday:"short",day:"numeric",month:"short"})};
   const hist=dates.slice(-8).reverse().map(k=>{const e=log[k];
-    const what=Object.entries(e).map(([id,n])=>{const d=DAYS.find(x=>x.id===id);return `${t.day} ${DAYS.indexOf(d)+1} · ${pick(d.short)} · ${t.setsN(n)}`}).join("; ");
+    const what=Object.entries(e).map(([id,n])=>`${dayNo(id)?t.day+" "+dayNo(id)+" · ":""}${dayName(id)} · ${t.setsN(n)}`).join("; ");
     return `<div class="hrow"><b>${fmtDate(k)}</b><span>${what}</span></div>`}).join("");
   const L0=BODY.log[0],LN=BODY.log[BODY.log.length-1],chg=Math.round((LN[1]-L0[1])*10)/10;
   const bmi=Math.round(LN[1]/((BODY.height/100)**2)*10)/10;
