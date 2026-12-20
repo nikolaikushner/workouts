@@ -132,7 +132,7 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;text-transform:uppe
 
 <script>
 const T={
- en:{title:"Workouts",sub:"2 strength + 2 runs a week · goal 68–72 kg · Batumi",day:"Day",
+ en:{title:"Workouts",sub:"Strength A · run · Strength B · long run · goal 68–72 kg",day:"Day",
   progress:(d,t)=>`${d} of ${t} sets`,reset:"Clear today's checks",km:"km",min:"min",warm:"Warm-up",main:"Workout",runLabel:"Run",
   progTab:"Stats",progSmall:"calendar",progTitle:"Progress",thisWeek:"this week",thisMonth:"this month",allTime:"all time",
   months:["January","February","March","April","May","June","July","August","September","October","November","December"],
@@ -141,12 +141,13 @@ const T={
   history:"Recent workouts",bw:"Body weight",bwStart:"start",bwNow:"now",bwChange:"change",bwGoal:n=>`${n} kg to the goal of 72 kg`,bwGoalDone:"Goal range reached",bwLog:"Weigh-ins",bmi:"BMI",none:"No workouts yet. Check a set on any day and it shows up here.",
   setsN:n=>`${n} ${n===1?"set":"sets"}`,locale:"en-GB",set:"set",kg:"kg",was:"kg",rules:"Rules",docTitle:"Nik's Workouts",
   notes:[["Progression","Each week add 1–2 reps or 2.5 kg. When you reach the top of the range in all sets, add weight and start again from the bottom."],
-   ["Strength","2 sessions a week keep your muscle while you lose weight. 45–60 minutes each."],
-   ["Week","Mon: upper body. Wed: easy run. Fri: lower body. Sat or Sun: long run. Keep at least 1 full rest day."],
+   ["Strength","Both sessions train the full body, so each muscle works every 4 days. Do not lower the weights: the last 1–2 reps must be hard. 50–60 minutes each."],
+   ["Protein","120–140 g a day: meat, fish, eggs or cottage cheese in each meal. This keeps muscle while you lose weight."],
+   ["Order","Train every other day and go in a circle: Strength A, easy run, Strength B, long run. If your legs are heavy before the long run, take one more rest day."],
    ["Running","Add distance slowly: 0.5 km every 1–2 weeks. Pain in the heel is a signal to stop and walk. No intervals yet. On other days, walk 40–60 minutes."],
    ["How you feel","Drink more water. Heart rate can be higher than usual at the same weight. If you feel slow in the morning, train closer to 17–19."],
    ["Creatine","5 g every day, after training with food. On rest days, with any meal."]]},
- ru:{title:"Тренировки",sub:"2 силовые + 2 пробежки в неделю · цель 68–72 кг · Батуми",day:"День",
+ ru:{title:"Тренировки",sub:"Силовая A · бег · силовая B · длинная · цель 68–72 кг",day:"День",
   progress:(d,t)=>`${d} из ${t} подходов`,reset:"Сбросить отметки за сегодня",km:"км",min:"мин",warm:"Разминка",main:"Тренировка",runLabel:"Пробежка",
   progTab:"Итоги",progSmall:"календарь",progTitle:"Прогресс",thisWeek:"на этой неделе",thisMonth:"в этом месяце",allTime:"всего",
   months:["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],
@@ -155,8 +156,9 @@ const T={
   history:"Последние тренировки",bw:"Вес тела",bwStart:"старт",bwNow:"сейчас",bwChange:"изменение",bwGoal:n=>`до цели 72 кг осталось ${n} кг`,bwGoalDone:"Цель достигнута",bwLog:"Взвешивания",bmi:"ИМТ",none:"Пока нет тренировок. Отметь подход в любом дне — он появится здесь.",
   setsN:n=>`${n} подх.`,locale:"ru-RU",set:"подход",kg:"кг",rules:"Правила",docTitle:"Тренировки Ника",
   notes:[["Прогрессия","Каждую неделю +1–2 повтора или +2,5 кг. Дошёл до верха диапазона во всех подходах — поднимай вес и начинай с нижней границы."],
-   ["Силовые","2 тренировки в неделю сохраняют мышцы, пока ты худеешь. По 45–60 минут."],
-   ["Неделя","Пн: верх тела. Ср: лёгкий бег. Пт: низ тела. Сб или вс: длинная пробежка. Оставь минимум 1 полный день отдыха."],
+   ["Силовые","Обе тренировки на всё тело, поэтому каждая мышца работает раз в 4 дня. Не снижай веса: последние 1–2 повтора должны быть тяжёлыми. По 50–60 минут."],
+   ["Белок","120–140 г в день: мясо, рыба, яйца или творог в каждом приёме пищи. Это сохраняет мышцы, пока ты худеешь."],
+   ["Порядок","Тренируйся через день и иди по кругу: силовая A, лёгкий бег, силовая B, длинная пробежка. Если перед длинной пробежкой ноги тяжёлые — возьми ещё один день отдыха."],
    ["Бег","Добавляй дистанцию медленно: 0,5 км каждые 1–2 недели. Боль в пятке — сигнал остановиться и идти шагом. Интервалы пока не делай. В остальные дни — ходьба 40–60 минут."],
    ["Самочувствие","Пей больше воды. Пульс может быть выше обычного при том же весе. Если утром вялость — тренируйся ближе к 17–19."],
    ["Креатин","5 г каждый день, после тренировки с едой. В дни отдыха — с любым приёмом пищи."]]}
@@ -170,31 +172,31 @@ const BODY={height:166,goal:[68,72],log:[
  ["2026-11-09",74.2],
  ["2026-12-14",73.9]
 ]};
-// Week: Mon upper, Wed run, Fri lower, Sat or Sun long run.
+// Circle, one workout every other day: Strength A, easy run, Strength B, long run.
 // Load is a number (kg) or [value,"km"|"min"]. Days with run:true have no 1 km warm-up block.
 const DAYS=[
- {id:"day1",short:["Upper","Верх"],title:["Upper body","Верх тела"],rest:["Rest 90 s, up to 2 min on bench press.","Отдых 90 сек, на жиме лёжа до 2 мин."],ex:[
+ {id:"day1",short:["Full A","Всё тело A"],title:["Strength A — full body","Силовая A — всё тело"],rest:["Rest 90 s, up to 2 min on squats and bench press.","Отдых 90 сек, на приседе и жиме лёжа до 2 мин."],ex:[
+  [["Squat (barbell or Smith)","Присед (штанга или Смит)"],40,["4×8–10"],4],
   [["Barbell bench press","Жим штанги лёжа"],50,["4×8–10"],4,["total with 20 kg bar: 2×15 kg plates","всего с грифом 20 кг: 2 блина по 15 кг"]],
   [["Lat pulldown to chest","Тяга верхнего блока к груди"],45,["4×10"],4],
   [["Shoulder press machine","Жим на плечи в тренажёре"],20,["3×10–12"],3,["Technogym, weight on the stack","Technogym, вес на стеке"]],
-  [["Seated cable row","Тяга нижнего блока (гребля)"],45,["3×12"],3],
-  [["Incline dumbbell press","Жим гантелей на наклонной"],15,["3×10"],3,["bench at about 30°","скамья около 30°"]],
-  [["Dumbbell lateral raises","Махи гантелями в стороны"],6,["3×12–15"],3,["6 kg dumbbells","гантели по 6 кг"]],
+  [["Lying leg curl","Сгибание ног лёжа"],25,["3×12"],3],
   [["Cable triceps pushdown","Трицепс на блоке"],68,["3×12"],3],
-  [["Cable biceps curl","Бицепс на блоке"],50,["3×12"],3]]},
+  [["Incline bench sit-ups","Подъём корпуса на наклонной скамье"],null,["3×12–15"],3,["or plank / leg raises","или планка / подъём ног"]]]},
  {id:"run1",run:true,short:["Run","Бег"],title:["Easy run","Лёгкий бег"],rest:["Pace: you can talk in full sentences. If the heel hurts, walk.","Темп: ты можешь говорить целыми фразами. Если болит пятка — иди шагом."],ex:[
   [["Brisk walk","Быстрая ходьба"],[5,"min"],["warm-up","разминка"],1],
   [["Easy run","Лёгкий бег"],[3,"km"],["no stops if you can","без остановок, если можешь"],1,["add 0.5 km every 1–2 weeks, up to 5 km","добавляй 0,5 км каждые 1–2 недели, до 5 км"]],
   [["Walk","Ходьба"],[5,"min"],["cool-down","заминка"],1],
   [["Stretch: calves and hamstrings","Растяжка: икры и задняя поверхность бедра"],null,["2×30 s each side","2×30 сек на сторону"],2]]},
- {id:"day2",short:["Lower","Низ"],title:["Lower body + core","Низ тела + пресс"],rest:["Rest 90 s, up to 2 min on squats.","Отдых 90 сек, на приседе до 2 мин."],ex:[
-  [["Squat (barbell or Smith)","Присед (штанга или Смит)"],40,["4×8–10"],4],
+ {id:"day2",short:["Full B","Всё тело B"],title:["Strength B — full body","Силовая B — всё тело"],rest:["Rest 90 s, up to 2 min on Romanian deadlift.","Отдых 90 сек, на румынской тяге до 2 мин."],ex:[
   [["Smith Romanian deadlift","Румынская тяга в Смите"],45,["4×10"],4],
+  [["Incline dumbbell press","Жим гантелей на наклонной"],15,["4×10"],4,["bench at about 30°","скамья около 30°"]],
+  [["Seated cable row","Тяга нижнего блока (гребля)"],45,["4×10–12"],4],
   [["Leg press","Жим ногами"],45,["3×12"],3],
-  [["Lying leg curl","Сгибание ног лёжа"],25,["3×12"],3],
+  [["Dumbbell lateral raises","Махи гантелями в стороны"],6,["3×12–15"],3,["6 kg dumbbells","гантели по 6 кг"]],
+  [["Cable biceps curl","Бицепс на блоке"],50,["3×12"],3],
   [["Back extension","Гиперэкстензия"],7.5,["3×12–15"],3,["with a plate","с блином"]],
-  [["Standing calf raises","Икры стоя"],40,["3×15–20"],3],
-  [["Incline bench sit-ups","Подъём корпуса на наклонной скамье"],null,["3×12–15"],3,["or plank / leg raises","или планка / подъём ног"]]]},
+  [["Standing calf raises","Икры стоя"],40,["3×15–20"],3]]},
  {id:"run2",run:true,short:["Long","Длинная"],title:["Long run","Длинная пробежка"],rest:["Outdoors on the seafront or on the treadmill. Slow pace. If the heel hurts, walk.","На набережной или на дорожке. Медленный темп. Если болит пятка — иди шагом."],ex:[
   [["Brisk walk","Быстрая ходьба"],[5,"min"],["warm-up","разминка"],1],
   [["Run / walk","Бег / ходьба"],[4,"km"],["run 4 min, walk 1 min","бег 4 мин, ходьба 1 мин"],1,["add 0.5 km every 1–2 weeks, up to 7 km","добавляй 0,5 км каждые 1–2 недели, до 7 км"]],

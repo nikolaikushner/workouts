@@ -1,12 +1,12 @@
 # Workouts
 
-A personal tracker for 2 strength days and 2 runs a week. One HTML file, no backend, no build step. Hosted on GitHub Pages.
+A personal tracker for 2 full-body strength sessions and 2 runs. One HTML file, no backend, no build step. Hosted on GitHub Pages.
 
 **Live:** https://nikolaikushner.github.io/workouts/
 
 ## Features
 
-- **Weekly plan** — Mon upper body, Wed easy run, Fri lower body + core, Sat or Sun long run. Each exercise shows the working weight and the sets × reps scheme. Runs show distance and time.
+- **Plan** — a circle of 4 workouts, one every other day: Strength A (full body), easy run, Strength B (full body), long run. Each exercise shows the working weight and the sets × reps scheme. Runs show distance and time.
 - **Warm-up run** — every strength day starts with a 1 km run on the treadmill. It has its own check box above the exercise list.
 - **Set checklist** — tap a set number to mark it done. An exercise turns green when all its sets are done.
 - **Progress calendar** — the Stats tab shows a month calendar. A day turns green when at least one set is checked, with a D1–D4 label for the workout. Also shows workouts this week, this month and all time, plus a list of recent sessions.
